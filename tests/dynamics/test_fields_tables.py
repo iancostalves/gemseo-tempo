@@ -67,7 +67,7 @@ def test_spatial_field_matches_grid_values():
     for method in ("linear", "cubic"):
         field = SpatialField([X_AXIS, Y_AXIS], values, method=method)
         # Interior nodes are reproduced exactly by both interpolants.
-        assert field(X_AXIS[3], Y_AXIS[4]) == pytest.approx(values[3, 4], abs=1e-12)
+        assert field(X_AXIS[3], Y_AXIS[4]) == pytest.approx(float(values[3, 4]), abs=1e-12)
 
 
 def test_spatial_field_3d():
@@ -103,13 +103,13 @@ def test_spatial_field_cubic_gradient_smooth_data():
     gradient = jax.grad(scalar)(1.9)
     step = 1e-6
     reference = (scalar(1.9 + step) - scalar(1.9 - step)) / (2 * step)
-    assert gradient == pytest.approx(reference, rel=1e-5)
+    assert gradient == pytest.approx(float(reference), rel=1e-5)
 
 
 def test_spatial_field_clamps_outside():
     field = SpatialField([X_AXIS, Y_AXIS], linear_values(), method="linear")
     inside = field(0.0, 1.0)
-    assert field(-5.0, 5.0) == pytest.approx(inside)
+    assert field(-5.0, 5.0) == pytest.approx(float(inside))
 
 
 # ------------------------------------------------------------------ tables
@@ -128,7 +128,7 @@ def test_smooth_table_is_c2():
     y = jnp.array([0.0, 0.8, 1.0, 1.0, 0.2])
     table = smooth_table(x, y)
     second = jax.grad(jax.grad(lambda t: table(t)))
-    assert second(2.0 - 1e-7) == pytest.approx(second(2.0 + 1e-7), abs=1e-4)
+    assert second(2.0 - 1e-7) == pytest.approx(float(second(2.0 + 1e-7)), abs=1e-4)
 
 
 def test_smooth_saturations():

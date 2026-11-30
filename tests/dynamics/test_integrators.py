@@ -159,7 +159,8 @@ def test_delay_step_response_order_3():
 
 
 def central_difference(function, x, step=1e-6):
-    return (function(x + step) - function(x - step)) / (2 * step)
+    # A Python float: pytest.approx cannot take a JAX array as expected value.
+    return float((function(x + step) - function(x - step)) / (2 * step))
 
 
 def test_diffrax_gradient_vs_finite_differences():
