@@ -67,7 +67,9 @@ def test_spatial_field_matches_grid_values():
     for method in ("linear", "cubic"):
         field = SpatialField([X_AXIS, Y_AXIS], values, method=method)
         # Interior nodes are reproduced exactly by both interpolants.
-        assert field(X_AXIS[3], Y_AXIS[4]) == pytest.approx(float(values[3, 4]), abs=1e-12)
+        assert field(X_AXIS[3], Y_AXIS[4]) == pytest.approx(
+            float(values[3, 4]), abs=1e-12
+        )
 
 
 def test_spatial_field_3d():
